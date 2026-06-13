@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITS ONLY LOVE</title>
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>PÁGINA ESPECIAL PARA TI</h1>
+        <p class="subtitulo">Aquí te contaré un poco de por qué es que eres tan especial 
+            para mi, y cómo ha sido todo esto para mi.</p>
+
+        <div class="recuerdos-grid" id="recuerdosGrid">
+            <div class="momento" data-momento="primeraCita">
+                <img src="imagenes/Perrito de Amor.jpg"alt="Nuestra primera cita" class="momento-imagen">
+                <div class="momento-contenido">
+                    <h3>Como me dí cuenta de que me enamoré de ti :v</h3>
+                    <p>El día que supe que eras especial...</p>
+                    <span class="fecha">📅 2026</span>
+                </div>
+            </div>
+
+            <div class="momento" data-momento="viaje">
+                <img src="imagenes/la-roca-explicando.gif" width="200" height="200" alt="Nuestro viaje" class="momento-imagen">
+                <div class="momento-contenido">
+                    <h3>💕  Por qué tú? </h3>
+                    <p>Una pregunta que me he hecho muchas veces...</p>
+                    <span class="fecha">📅 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="botones-amor">
+            <button class="btn-corazon" onclick="mostrarMensaje('bonita')">💝 ¿por qué?</button>
+            <button class="btn-corazon" onclick="abrirModalCanciones()">🎵 Canciones que me recuerdan a ti</button>
+            <button class="btn-corazon" onclick="mostrarMensaje('futuro')">💑 Primera impresión</button>
+            <button class="btn-corazon" onclick="lluviaCorazones()">💖 DALE CLICK PARA QUE LLUEVAN CORAZONES 💖</button>
+        </div>
+
+        <div class="mensaje-especial" id="mensajePanel">
+            <h3>ESTA PÁGINA FUÉ HECHA SOLAMENTE PARA TI</h3>
+            <p id="mensajeTexto">cada botón tiene un mensaje especial para ti</p>
+        </div>
+
+        <div class="contador-corazones" id="contador">
+            💕 💖 💗
+        </div>
+    </div>
+
+
+    <div class="modal" id="modal">
+        <div class="modal-contenido">
+            <h2 id="modalTitulo"></h2>
+            <img id="modalImagen" src="" alt="">
+            <p id="modalDescripcion"></p>
+            <button class="cerrar-modal" onclick="cerrarModal()">Cerrar 💕</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modalCanciones">
+        <div class="modal-contenido" style="max-width: 600px;">
+            <h2>🎵 MÚSICA QUE ME RECUEERDA A TI 🎵</h2>
+            
+     >
+            <div style="margin: 20px 0; padding: 15px; background: #ffe0e7; border-radius: 15px;">
+                <h3 style="color: #ff6b8a;">💕 Canción 1</h3>
+                <iframe 
+                    width="100%" 
+                    height="200" 
+                    src="https://www.youtube.com/embed/lkiv79QJms0"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+                <p style="margin-top: 10px;">Esta pieza es especial pues con esto sonando te pedí ser mi novia jajaja 💖</p>
+            </div>
+
+            <div style="margin: 20px 0; padding: 15px; background: #ffe0e7; border-radius: 15px;">
+                <h3 style="color: #ff6b8a;">💗 Canción 2</h3>
+                <iframe 
+                    width="100%" 
+                    height="200" 
+                    src="https://www.youtube.com/embed/NASqUELHjPE"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+                <p style="margin-top: 10px;"> Me recuerda mucho a lo que me dices sobre las expectativas :3 🥰</p>
+            </div>
+
+            <div style="margin: 20px 0; padding: 15px; background: #ffe0e7; border-radius: 15px;">
+                <h3 style="color: #ff6b8a;">💖 Canción 3</h3>
+                <iframe 
+                    width="100%" 
+                    height="200" 
+                    src="https://www.youtube.com/embed/rwmpcD7WHss" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+                <p style="margin-top: 10px;">Quise incluirla pues quiero reafirmar que siempre, siempre estaré contigo, sin importar qué pase. </p>
+            </div>
+
+            <button class="cerrar-modal" onclick="cerrarModalCanciones()">Cerrar 💕</button>
+        </div>
+    </div>
+
+    <script>
+
+        /*SCRIPT DE JAVASCRIPT AQUI YA SIRVE BIEN ASÍ QUE NO VUELVAS A MOVER LOS CONSTRUCTORES ATT: YO DEL PASADO JEJE SALU2:v*/
+        
+        const momentos = {
+            primeraCita: {
+                titulo: "💕 Como me enamoré de ti",
+                descripcion: "Todo se remonta a febrero, cuando me dí cuenta de que ultimamente me preocupaba más de lo normal. Durante ese mes, cada momento contigo se volvió especial, todo era más cálido, cuando me dí cuenta que me gustabas ya que hacer cualquier cosa contigo era perfecto y solo podía pensar en ti, y antes de que yo te dijera algo te me adelantaste. 🌟",
+                imagen: "imagenes/Perrito de Amor.jpg"
+            },
+            viaje: {
+                titulo: "💕  Por qué tú?",
+                descripcion: "Es una pregunta que me he hecho muchas veces y creo que tengo una respuesta, es sencillo. Tal vez es solo porque eres tú o tal vez por tu personalidad, por la forma en que eres, por tu amabilidad, por tu inteligencia, es... simplemente amor.🗺️💕",
+                imagen: "imagenes/la-roca-explicando.gif"
+            }
+        };
+
+        const mensajesEspeciales = {
+            bonita: "🌹 No sé. Tal vez porque cuando llegas, el ruido se vuelve silencio. O porque te adoro. No hay una sola razón… es como querer explicar el porque de algo sin razón. Solo sé que te pienso y solo reafirmo mi amor. Si necesitas un 'por qué', que sea este: porque eras tú y estoy feliz de que así sea.",
+            gracias: "🙏 Gracias por cada sonrisa, por cada abrazo, por cada 'te quiero' a deshoras. Gracias por elegirme cada día y por hacer de mi mundo un lugar mejor. Eres mi persona favorita.",
+            futuro: "💑 Recuerdo que mi primera impresión fué que eras alguien muy resevada, con el tiempo me dí cuenta de que eres alguien totalmente diferente a lo que pensaba. Eres increíble y me encanta tu personalidad."
+        };
+
+        function mostrarMensaje(tipo) {
+            const mensajeTexto = document.getElementById('mensajeTexto');
+            const panel = document.getElementById('mensajePanel');
+            
+            if (tipo === 'bonita') {
+                mensajeTexto.innerHTML = mensajesEspeciales.bonita;
+            } else if (tipo === 'gracias') {
+                mensajeTexto.innerHTML = mensajesEspeciales.gracias;
+            } else if (tipo === 'futuro') {
+                mensajeTexto.innerHTML = mensajesEspeciales.futuro;
+            }
+            
+            panel.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                panel.style.transform = 'scale(1)';
+            }, 300);
+        }
+
+        function abrirModal(momentoId) {
+            const momento = momentos[momentoId];
+            if (momento) {
+                document.getElementById('modalTitulo').textContent = momento.titulo;
+                document.getElementById('modalImagen').src = momento.imagen;
+                document.getElementById('modalDescripcion').textContent = momento.descripcion;
+                document.getElementById('modal').style.display = 'flex';
+            }
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function abrirModalCanciones() {
+            document.getElementById('modalCanciones').style.display = 'flex';
+        }
+
+        function cerrarModalCanciones() {
+            document.getElementById('modalCanciones').style.display = 'none';
+        }
+
+        document.querySelectorAll('.momento').forEach(momento => {
+            momento.addEventListener('click', function() {
+                const momentoId = this.getAttribute('data-momento');
+                abrirModal(momentoId);
+            });
+        });
+        
+        /*LLUVIA DE CORAZONES, YA NO LE MUEVAS PAPI YA LO JODISTE UNA VEZ WE JAJAJJAJAJ*/
+let vecesQueLlueve = 0;
+function lluviaCorazones() {
+    vecesQueLlueve++;
+    
+    // Tu código original de lluvia de corazones
+    for(let i = 0; i < 30; i++) {
+        let corazon = document.createElement('div');
+        corazon.innerHTML = '💖';
+        corazon.style.position = 'fixed';
+        corazon.style.left = Math.random() * window.innerWidth + 'px';
+        corazon.style.top = '-50px';
+        corazon.style.fontSize = (Math.random() * 30 + 20) + 'px';
+        corazon.style.opacity = Math.random();
+        corazon.style.pointerEvents = 'none';
+        corazon.style.zIndex = '9999';
+        corazon.style.transition = 'all 3s ease';
+        document.body.appendChild(corazon);
+        
+        setTimeout(() => {
+            corazon.style.top = window.innerHeight + 'px';
+            corazon.style.transform = 'rotate(360deg)';
+        }, 100);
+        
+        setTimeout(() => {
+            corazon.remove();
+        }, 3000);
+    }
+    
+    if (vecesQueLlueve === 5) {
+        vecesQueLlueve = 0; 
+        
+        for(let i = 0; i < 50; i++) {
+            let corazonEspecial = document.createElement('div');
+            corazonEspecial.innerHTML = '💛'; // Corazón amarillo
+            corazonEspecial.style.position = 'fixed';
+            corazonEspecial.style.left = Math.random() * window.innerWidth + 'px';
+            corazonEspecial.style.top = '-50px';
+            corazonEspecial.style.fontSize = (Math.random() * 40 + 30) + 'px';
+            corazonEspecial.style.opacity = Math.random();
+            corazonEspecial.style.pointerEvents = 'none';
+            corazonEspecial.style.zIndex = '9999';
+            corazonEspecial.style.transition = 'all 3s ease';
+            document.body.appendChild(corazonEspecial);
+            
+            setTimeout(() => {
+                corazonEspecial.style.top = window.innerHeight + 'px';
+                corazonEspecial.style.transform = 'rotate(720deg)';
+            }, 100);
+            
+            setTimeout(() => {
+                corazonEspecial.remove();
+            }, 3000);
+        }
+        const contador = document.getElementById('contador');
+        contador.innerHTML = ' ¡Cómo descubriste esto? jajajj! ';
+        setTimeout(() => {
+            contador.innerHTML = '💕 💖 💗 💕 💖 💗';
+        }, 3000);
+        
+        setTimeout(() => {
+            if(confirm('¡Encontraste un secreto, no lo quise poner pq me vería muy cursi pero smn jajaja! ')) {
+                window.open('https://www.youtube.com/embed/QaFtF7XLEBI', '_blank');
+            }
+        }, 4000);
+    }
+    
+    const contador = document.getElementById('contador');
+    contador.innerHTML = `💕 ¡no le des más veces :v! (${vecesQueLlueve}/5 para secreto) 💕`;
+    setTimeout(() => {
+        if(vecesQueLlueve !== 0) {
+            contador.innerHTML = '💕 💖 💗 💕 💖 💗';
+        }
+    }, 2000);
+}
+        // Actualizado para cerrar ambos modales akuerdate de q no le vas a mover w
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            const modalCanciones = document.getElementById('modalCanciones');
+            if (event.target === modal) {
+                cerrarModal();
+            }
+            if (event.target === modalCanciones) {
+                cerrarModalCanciones();
+            }
+        }
+
+        window.onload = function() {
+            setTimeout(() => {
+                alert('💖 ¡Hola mi niña! 💖\n\nEsta página es solo para ti. Toca cualquier recuerdo o botón, cada detalle está pensado con mucho cariño. ¡Espero que te guste! ');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
